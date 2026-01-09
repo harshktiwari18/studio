@@ -60,6 +60,7 @@ const prompt = ai.definePrompt({
   name: 'personalizedProductRecommendationsPrompt',
   input: {schema: PersonalizedProductRecommendationsInputSchema},
   output: {schema: PersonalizedProductRecommendationsOutputSchema},
+  model: 'googleai/gemini-2.5-flash',
   prompt: `You are an expert e-commerce recommendation engine specializing in sneakers.
 
   Based on the user's browsing history and preferences, provide personalized product recommendations.
