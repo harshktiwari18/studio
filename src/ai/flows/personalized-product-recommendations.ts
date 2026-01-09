@@ -10,6 +10,12 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
+import {products, type Product} from '@/lib/products';
+
+const productList = products
+  .map(p => `id: ${p.id}, name: ${p.name}, brand: ${p.brand}, style: ${p.style}, description: ${p.description}`)
+  .join('\n');
+
 
 const PersonalizedProductRecommendationsInputSchema = z.object({
   browsingHistory: z
@@ -36,12 +42,6 @@ const PersonalizedProductRecommendationsOutputSchema = z.object({
   recommendations: z.array(
     z.object({
       productId: z.string().describe('The ID of the recommended product.'),
-      productName: z.string().describe('The name of the recommended product.'),
-      productDescription: z
-        .string()
-        .describe('A short description of the recommended product.'),
-      imageUrl: z.string().describe('The URL of the product image.'),
-      price: z.number().describe('The price of the product.'),
     })
   ).describe('An array of personalized product recommendations.'),
 });
@@ -52,8 +52,13 @@ export type PersonalizedProductRecommendationsOutput = z.infer<
 
 export async function personalizedProductRecommendations(
   input: PersonalizedProductRecommendationsInput
-): Promise<PersonalizedProductRecommendationsOutput> {
-  return personalizedProductRecommendationsFlow(input);
+): Promise<{ recommendations: Product[] }> {
+  const result = await personalizedProductRecommendationsFlow(input);
+  const recommendedProducts = result.recommendations
+    .map(rec => products.find(p => p.id === rec.productId))
+    .filter((p): p is Product => !!p);
+  
+  return { recommendations: recommendedProducts };
 }
 
 const prompt = ai.definePrompt({
@@ -63,14 +68,17 @@ const prompt = ai.definePrompt({
   model: 'googleai/gemini-2.5-flash',
   prompt: `You are an expert e-commerce recommendation engine specializing in sneakers.
 
-  Based on the user's browsing history and preferences, provide personalized product recommendations.
+  Based on the user's browsing history and preferences, provide personalized product recommendations from the following list of available products.
 
-  Browsing History: {{{browsingHistory}}}
-  Preferences: {{{preferences}}}
+  Available Products:
+  ${productList}
+
+  User's Browsing History (product IDs): {{{browsingHistory}}}
+  User's Preferences: {{{preferences}}}
 
   Return at most {{numberOfRecommendations}} recommendations.
 
-  Format the output as a JSON array of product recommendations, including productId, productName, productDescription, imageUrl, and price.
+  Only return the 'productId' for each recommended product. Do not include any other details.
   `,
 });
 

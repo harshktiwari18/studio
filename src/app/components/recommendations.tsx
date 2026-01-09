@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { personalizedProductRecommendations, type PersonalizedProductRecommendationsOutput } from "@/ai/flows/personalized-product-recommendations";
+import { personalizedProductRecommendations } from "@/ai/flows/personalized-product-recommendations";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -9,11 +9,13 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import { ProductCardSkeleton } from "./product-card";
 import Image from "next/image";
+import Link from "next/link";
+import { Product } from "@/lib/products";
 
 export function Recommendations() {
   const [preferences, setPreferences] = useState("Nike, lifestyle");
   const [loading, setLoading] = useState(false);
-  const [recommendations, setRecommendations] = useState<PersonalizedProductRecommendationsOutput | null>(null);
+  const [recommendations, setRecommendations] = useState<Product[] | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -28,7 +30,7 @@ export function Recommendations() {
         preferences,
         numberOfRecommendations: 5,
       });
-      setRecommendations(result);
+      setRecommendations(result.recommendations);
     } catch (err) {
       setError("Failed to get recommendations. Please try again.");
       console.error(err);
@@ -83,31 +85,36 @@ export function Recommendations() {
 
       {error && <p className="text-center text-destructive">{error}</p>}
 
-      {recommendations && recommendations.recommendations.length > 0 && (
+      {recommendations && recommendations.length > 0 && (
         <Carousel opts={{ align: "start", loop: true }} className="w-full">
           <CarouselContent>
-            {recommendations.recommendations.map((rec) => (
-              <CarouselItem key={rec.productId} className="md:basis-1/2 lg:basis-1/3 xl:basis-1/4">
+            {recommendations.map((rec) => (
+              <CarouselItem key={rec.id} className="md:basis-1/2 lg:basis-1/3 xl:basis-1/4">
                 <div className="p-1">
-                <Card className="overflow-hidden h-full flex flex-col">
-                  <div className="relative aspect-[4/3] w-full">
-                    <Image
-                      src={rec.imageUrl}
-                      alt={rec.productName}
-                      fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      className="object-cover"
-                    />
-                  </div>
-                  <div className="p-4 flex-grow flex flex-col">
-                    <h3 className="font-semibold text-lg truncate flex-grow">{rec.productName}</h3>
-                    <p className="text-sm text-muted-foreground line-clamp-2 my-2">{rec.productDescription}</p>
-                    <div className="flex justify-between items-center mt-2">
-                       <p className="font-bold text-lg">${rec.price.toFixed(2)}</p>
-                       <Button size="sm">View</Button>
+                <Link href={`/product/${rec.id}`} className="block h-full">
+                  <Card className="overflow-hidden h-full flex flex-col">
+                    <div className="relative aspect-[4/3] w-full">
+                      <Image
+                        src={rec.images[0].imageUrl}
+                        alt={rec.name}
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                        className="object-cover"
+                        data-ai-hint={rec.images[0].imageHint}
+                      />
                     </div>
-                  </div>
-                </Card>
+                    <div className="p-4 flex-grow flex flex-col">
+                      <h3 className="font-semibold text-lg truncate flex-grow">{rec.name}</h3>
+                      <p className="text-sm text-muted-foreground line-clamp-2 my-2">{rec.description}</p>
+                      <div className="flex justify-between items-center mt-2">
+                         <p className="font-bold text-lg">${rec.price.toFixed(2)}</p>
+                         <Button asChild size="sm">
+                           <Link href={`/product/${rec.id}`}>View</Link>
+                         </Button>
+                      </div>
+                    </div>
+                  </Card>
+                </Link>
                 </div>
               </CarouselItem>
             ))}
