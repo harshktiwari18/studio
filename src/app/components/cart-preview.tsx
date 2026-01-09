@@ -66,7 +66,7 @@ export function CartPreview() {
               <span>${cartTotal.toFixed(2)}</span>
             </div>
             <p className="text-sm text-muted-foreground mt-1">Shipping and taxes calculated at checkout.</p>
-            <Button size="lg" className="w-full mt-4 bg-accent hover:bg-accent/90">
+            <Button size="lg" className="w-full mt-4">
               Proceed to Checkout
             </Button>
           </div>

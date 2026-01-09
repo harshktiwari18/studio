@@ -66,7 +66,7 @@ export function ProductQuickView({ product, isOpen, onOpenChange }: ProductQuick
             <div className="flex items-baseline space-x-2 my-4">
               <span className="text-3xl font-bold">${product.price.toFixed(2)}</span>
             </div>
-            <Button size="lg" onClick={handleAddToCart} className="w-full bg-accent hover:bg-accent/90">
+            <Button size="lg" onClick={handleAddToCart} className="w-full">
               <ShoppingCart className="mr-2 h-5 w-5" />
               Add to Cart
             </Button>

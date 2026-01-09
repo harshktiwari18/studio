@@ -48,7 +48,7 @@ export function Recommendations() {
         </p>
       </div>
 
-      <Card className="max-w-2xl mx-auto mb-12">
+      <Card className="max-w-2xl mx-auto mb-12 bg-secondary/30">
         <CardHeader>
           <CardTitle>Find Your Match</CardTitle>
         </CardHeader>
@@ -68,7 +68,7 @@ export function Recommendations() {
                 Enter brands, styles, or colors you like, separated by commas.
               </p>
             </div>
-            <Button type="submit" disabled={loading} className="bg-accent hover:bg-accent/90">
+            <Button type="submit" disabled={loading}>
               {loading ? "Thinking..." : "Get Recommendations"}
             </Button>
           </form>
@@ -92,7 +92,7 @@ export function Recommendations() {
               <CarouselItem key={rec.id} className="md:basis-1/2 lg:basis-1/3 xl:basis-1/4">
                 <div className="p-1">
                 <Link href={`/product/${rec.id}`} className="block h-full">
-                  <Card className="overflow-hidden h-full flex flex-col">
+                  <Card className="overflow-hidden h-full flex flex-col bg-secondary/30 hover:bg-secondary/50">
                     <div className="relative aspect-[4/3] w-full">
                       <Image
                         src={rec.images[0].imageUrl}

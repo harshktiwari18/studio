@@ -91,7 +91,7 @@ export default function ProductPage() {
           <p className="text-muted-foreground mb-8 leading-relaxed">{product.description}</p>
           
           <div className="flex items-center gap-4">
-            <Button size="lg" onClick={handleAddToCart} className="flex-1 bg-accent hover:bg-accent/90">
+            <Button size="lg" onClick={handleAddToCart} className="flex-1">
               <ShoppingCart className="mr-2 h-5 w-5" />
               Add to Cart
             </Button>

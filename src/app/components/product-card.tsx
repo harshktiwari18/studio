@@ -49,7 +49,7 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
 
   return (
     <Link href={`/product/${product.id}`} className="block">
-      <Card className="group overflow-hidden relative w-full transition-all duration-300 hover:shadow-xl hover:-translate-y-1 h-full flex flex-col">
+      <Card className="group overflow-hidden relative w-full transition-all duration-300 hover:shadow-xl hover:-translate-y-1 h-full flex flex-col bg-card/50 hover:bg-card">
         <CardContent className="p-0 flex flex-col flex-grow">
           <div className="relative aspect-[4/3] w-full overflow-hidden">
             <Image
@@ -82,7 +82,7 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
               <Button variant="secondary" onClick={handleQuickViewClick} className="flex-1">
                 <Eye className="mr-2 h-4 w-4" /> Quick View
               </Button>
-              <Button onClick={handleAddToCart} className="flex-1 bg-primary text-primary-foreground">
+              <Button onClick={handleAddToCart} className="flex-1">
                 <ShoppingCart className="mr-2 h-4 w-4" /> Add to Cart
               </Button>
             </div>
