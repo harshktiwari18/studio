@@ -1,3 +1,76 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "sneaker1",
+      "description": "A pair of stylish blue and white sneakers.",
+      "imageUrl": "https://images.unsplash.com/photo-1659225139680-d6b0154713bf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxibHVlJTIwc25lYWtlcnxlbnwwfHx8fDE3Njc5MzYyNzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "blue sneaker"
+    },
+    {
+      "id": "sneaker2",
+      "description": "A close-up of a red running shoe.",
+      "imageUrl": "https://images.unsplash.com/photo-1728034261644-d78c6e29c506?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxyZWQlMjBzaG9lfGVufDB8fHx8MTc2Nzk0OTcyMXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "red shoe"
+    },
+    {
+      "id": "sneaker3",
+      "description": "Black high-top sneakers on a dark background.",
+      "imageUrl": "https://images.unsplash.com/photo-1622929046225-7ff8351396c0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxibGFjayUyMGhpZ2h0b3B8ZW58MHx8fHwxNzY3OTQ5NzIxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "black hightop"
+    },
+    {
+      "id": "sneaker4",
+      "description": "White lifestyle sneakers with a clean design.",
+      "imageUrl": "https://images.unsplash.com/photo-1580902215245-bd46881c72c5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx3aGl0ZSUyMHNuZWFrZXJ8ZW58MHx8fHwxNzY3OTM2MTMyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "white sneaker"
+    },
+    {
+      "id": "sneaker5",
+      "description": "Colorful basketball sneakers in action.",
+      "imageUrl": "https://images.unsplash.com/photo-1730487939861-f4cdb75b51fb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxiYXNrZXRiYWxsJTIwc2hvZXxlbnwwfHx8fDE3Njc5NDk3MjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "basketball shoe"
+    },
+    {
+      "id": "sneaker6",
+      "description": "Green and yellow trainer shoes.",
+      "imageUrl": "https://images.unsplash.com/photo-1763111898353-effa4813da8a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxncmVlbiUyMHRyYWluZXJ8ZW58MHx8fHwxNzY3OTQ5NzIxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "green trainer"
+    },
+    {
+      "id": "sneaker7",
+      "description": "A side view of a purple sneaker.",
+      "imageUrl": "https://images.unsplash.com/photo-1631312778772-ade1797beee7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxwdXJwbGUlMjBzbmVha2VyfGVufDB8fHx8MTc2Nzk0OTcyMXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "purple sneaker"
+    },
+    {
+      "id": "sneaker8",
+      "description": "Classic canvas sneakers in beige.",
+      "imageUrl": "https://images.unsplash.com/photo-1617034938955-a94b5496b6de?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y2FudmFzJTIwc25lYWtlcnxlbnwwfHx8fDE3Njc4OTc2NDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "canvas sneaker"
+    },
+    {
+      "id": "sneaker9_carousel1",
+      "description": "Side view of a running shoe.",
+      "imageUrl": "https://images.unsplash.com/photo-1560769629-975ec94e6a86?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxydW5uaW5nJTIwc2hvZXxlbnwwfHx8fDE3Njc5NDk3MjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "running shoe"
+    },
+    {
+      "id": "sneaker9_carousel2",
+      "description": "Top view of a running shoe.",
+      "imageUrl": "https://images.unsplash.com/photo-1649228167403-b092e0611ba0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzaG9lJTIwdG9wfGVufDB8fHx8MTc2Nzk0OTcyMXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "shoe top"
+    },
+    {
+      "id": "sneaker9_carousel3",
+      "description": "Sole of a running shoe.",
+      "imageUrl": "https://images.unsplash.com/photo-1724921196548-42ec8315b3c3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c2hvZSUyMHNvbGV8ZW58MHx8fHwxNzY3OTQ5NzIxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "shoe sole"
+    },
+    {
+      "id": "hero",
+      "description": "A dynamic shot of a person wearing stylish sneakers.",
+      "imageUrl": "https://images.unsplash.com/photo-1678899345598-27e7e8e0bccb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxzdHlsaXNoJTIwc25lYWtlcnN8ZW58MHx8fHwxNzY3ODgxOTQzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "stylish sneakers"
+    }
+  ]
 }
